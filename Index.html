@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Million Pixel Grid</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+    }
+    h1 {
+      text-align: center;
+      padding: 20px;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(100, 10px);
+      grid-template-rows: repeat(100, 10px);
+      width: 1000px;
+      margin: 0 auto;
+      border: 2px solid #333;
+    }
+    .pixel {
+      width: 10px;
+      height: 10px;
+      background-color: #fff;
+      border: 1px solid #eee;
+      cursor: pointer;
+    }
+    .pixel:hover {
+      background-color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>The Million Pixel Grid</h1>
+  <div id="grid"></div>
+
+  <script>
+    const grid = document.getElementById('grid');
+
+    for (let i = 0; i < 10000; i++) {
+      const pixel = document.createElement('div');
+      pixel.className = 'pixel';
+      pixel.addEventListener('click', () => {
+        const color = prompt("Enter a hex color (e.g., #ff0000):", "#000000");
+        if (color) {
+          pixel.style.backgroundColor = color;
+        }
+      });
+      grid.appendChild(pixel);
+    }
+  </script>
+</body>
+</html>
